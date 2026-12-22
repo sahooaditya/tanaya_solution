@@ -9,4 +9,5 @@ module.exports = createJestConfig({
     "^@/(.*)$": "<rootDir>/src/$1",
   },
   testPathIgnorePatterns: ["<rootDir>/node_modules/", "<rootDir>/.next/", "<rootDir>/backend/"],
+  modulePathIgnorePatterns: ["<rootDir>/.next/"],
 });

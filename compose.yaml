@@ -1,0 +1,92 @@
+name: worksphere
+
+x-api: &api
+  image: worksphere-api:local
+  build:
+    context: ./backend
+  environment: &api-env
+    PORT: "4000"
+    DATABASE_URL: postgresql://worksphere:${POSTGRES_PASSWORD:-worksphere_local}@db:5432/worksphere
+    RESEND_API_KEY: ${RESEND_API_KEY:-}
+    INVITATION_EMAIL_FROM: ${INVITATION_EMAIL_FROM:-}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: worksphere
+      POSTGRES_USER: worksphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-worksphere_local}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U worksphere -d worksphere"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    <<: *api
+    command: ["node", "database/migrate.mjs"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    <<: *api
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-4000}:4000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  analytics:
+    build:
+      context: ./analytics
+    environment:
+      WORKSPHERE_API_URL: http://backend:4000
+    ports:
+      - "127.0.0.1:${ANALYTICS_PORT:-8000}:8000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  frontend:
+    build:
+      context: .
+      args:
+        WORKSPHERE_API_URL: http://backend:4000
+    environment:
+      WORKSPHERE_API_URL: http://backend:4000
+      WORKSPHERE_ANALYTICS_URL: http://analytics:8000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    volumes:
+      - processing-reports:/app/processing/reports
+    depends_on:
+      analytics:
+        condition: service_healthy
+
+  seed:
+    <<: *api
+    profiles: ["demo"]
+    command: ["node", "database/seed.mjs"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:
+  processing-reports:

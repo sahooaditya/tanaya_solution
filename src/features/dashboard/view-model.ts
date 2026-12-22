@@ -9,6 +9,12 @@ export const roleViews: Record<Role, {
   focusTitle: string;
   focusItems: string[];
 }> = {
+  auditor: {
+    projectIds: ["p1", "p2", "p3"], canAddDraft: false,
+    summary: [{ label: "Projects in review", value: "3" }, { label: "Review priorities", value: "2" }],
+    focusTitle: "Review priorities",
+    focusItems: ["Review milestone records", "Check recent project activity"],
+  },
   admin: {
     projectIds: ["p1", "p2", "p3"], canAddDraft: false,
     summary: [{ label: "Organizations", value: "2" }, { label: "Active projects", value: "2" }],

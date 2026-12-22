@@ -1,0 +1,3 @@
+project_id,project_name,organization_id,organization_name,total_tasks,completed,open_tasks,overdue,completion_rate,activity_events
+p1,Website Development,o1,Example Studio,2,1,1,1,0.5,3
+p2,Mobile App,o2,Example Group,1,0,1,0,0.0,1

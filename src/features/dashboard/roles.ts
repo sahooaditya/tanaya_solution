@@ -1,26 +1,32 @@
 export const roles = {
+  auditor: {
+    title: "Auditor",
+    heading: "Audit overview",
+    description: "Review workspace activity and project records.",
+    section: "Projects under review",
+  },
   admin: {
     title: "Platform administrator",
     heading: "Platform overview",
-    description: "Review workspace activity across organizations.",
+    description: "Explore organizations and workspace totals.",
     section: "Workspace projects",
   },
   owner: {
     title: "Organization owner",
     heading: "Organization overview",
-    description: "Review projects and delivery across your organization.",
+    description: "Review the portfolio and delivery progress by organization.",
     section: "Organization projects",
   },
   manager: {
     title: "Project manager",
     heading: "Project overview",
-    description: "Track project progress and delivery risks.",
+    description: "Track task progress and the project portfolio.",
     section: "Delivery portfolio",
   },
   member: {
     title: "Team member",
     heading: "My work",
-    description: "Review the projects in your workspace.",
+    description: "Review the workspace task checklist and project records.",
     section: "My projects",
   },
 } as const;

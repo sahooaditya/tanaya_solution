@@ -1,0 +1,6 @@
+event_id,task_id,project_id,status,occurred_at,due_date,project_name,task_title,organization_id,organization_name
+e1,t1,p1,todo,2026-01-01T09:00:00Z,2026-01-04,Website Development,Design homepage,o1,Example Studio
+e2,t1,p1,done,2026-01-03T09:00:00Z,2026-01-04,Website Development,Design homepage,o1,Example Studio
+e3,t2,p1,in_progress,2026-01-02T09:00:00Z,2026-01-05,Website Development,Review landing page,o1,Example Studio
+e4,t3,p2,todo,2026-01-04T09:00:00Z,2026-01-12,Mobile App,Build mobile navigation,o2,Example Group
+e3,t2,p1,in_progress,2026-01-02T09:00:00Z,2026-01-05,Website Development,Review landing page,o1,Example Studio

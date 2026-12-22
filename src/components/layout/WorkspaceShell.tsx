@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Activity,
   CheckSquare2,
@@ -9,6 +10,9 @@ import {
   ChevronRight,
   FolderKanban,
   LayoutDashboard,
+  BarChart3,
+  Sparkles,
+  Database,
   Menu,
   X,
 } from "lucide-react";
@@ -22,9 +26,22 @@ const navigation = [
 ];
 
 export function WorkspaceShell({ role, children }: { role: Role; children: ReactNode }) {
+  const pathname = usePathname();
+  const onDashboard = pathname === "/dashboard" || pathname?.startsWith("/workspace/");
+  const dashboardPath = onDashboard ? pathname : `/workspace/${role}`;
+  const onReports = pathname === "/processing-reports";
   const [active, setActive] = useState("overview");
   const [menuOpen, setMenuOpen] = useState(false);
   const [rolesOpen, setRolesOpen] = useState(false);
+  useEffect(() => {
+    function syncSection() {
+      const section = window.location.hash.slice(1);
+      setActive(navigation.some((item) => item.id === section) ? section : "overview");
+    }
+    syncSection();
+    window.addEventListener("hashchange", syncSection);
+    return () => window.removeEventListener("hashchange", syncSection);
+  }, [pathname]);
   return (
     <div className="app-shell">
       {menuOpen && (
@@ -55,20 +72,20 @@ export function WorkspaceShell({ role, children }: { role: Role; children: React
         </div>
         <div className="workspace-label">WORKSPACE</div>
         <div className="workspace-switch">
-          <span className="workspace-avatar">S</span>
+          <span className="workspace-avatar">W</span>
           <span>
-            <strong>Studio Workspace</strong>
-            <small>Demo organization</small>
+            <strong>WorkSphere Workspace</strong>
+            <small>Workspace overview</small>
           </span>
         </div>
         <div className="nav-label">MENU</div>
         <nav className="side-nav" aria-label="Workspace navigation">
           {navigation.map(({ id, label, icon: Icon }) => (
-            <a
+            <Link
               key={id}
-              href={`#${id}`}
-              className={active === id ? "selected" : ""}
-              aria-current={active === id ? "location" : undefined}
+              href={`${dashboardPath}#${id}`}
+              className={onDashboard && active === id ? "selected" : ""}
+              aria-current={onDashboard && active === id ? "location" : undefined}
               onClick={() => {
                 setActive(id);
                 setMenuOpen(false);
@@ -76,8 +93,51 @@ export function WorkspaceShell({ role, children }: { role: Role; children: React
             >
               <Icon size={19} strokeWidth={1.8} />
               {label}
-            </a>
+            </Link>
           ))}
+          <Link
+            href="/integrations"
+            className={pathname === "/integrations" ? "selected" : ""}
+            onClick={() => setMenuOpen(false)}
+          >
+            <Database size={19} strokeWidth={1.8} />
+            Integrations
+          </Link>
+          <Link
+            href="/background-jobs"
+            className={pathname === "/background-jobs" ? "selected" : ""}
+            onClick={() => setMenuOpen(false)}
+          >
+            <Activity size={19} strokeWidth={1.8} />
+            Background jobs
+          </Link>
+          <Link
+            href="/processing-reports"
+            className={onReports ? "selected" : ""}
+            aria-current={onReports ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            <BarChart3 size={19} strokeWidth={1.8} />
+            Processing reports
+          </Link>
+          <Link
+            href="/knowledge-search"
+            className={pathname === "/knowledge-search" ? "selected" : ""}
+            aria-current={pathname === "/knowledge-search" ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            <Sparkles size={19} strokeWidth={1.8} />
+            Knowledge search
+          </Link>
+          <Link
+            href="/api-workspace"
+            className={pathname === "/api-workspace" ? "selected" : ""}
+            aria-current={pathname === "/api-workspace" ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            <Database size={19} strokeWidth={1.8} />
+            API workspace
+          </Link>
         </nav>
         <div className="side-bottom">
           <button
@@ -88,7 +148,7 @@ export function WorkspaceShell({ role, children }: { role: Role; children: React
             <span className="profile-avatar">{roles[role].title.charAt(0)}</span>
             <span className="profile-text">
               <strong>{roles[role].title}</strong>
-              <small>Switch preview role</small>
+              <small>Switch dashboard view</small>
             </span>
             <ChevronDown size={16} />
           </button>
@@ -123,10 +183,21 @@ export function WorkspaceShell({ role, children }: { role: Role; children: React
           <div className="breadcrumb">
             <span>Workspace</span>
             <ChevronRight size={15} />
-            <strong>Overview</strong>
+            <strong>
+              {onReports
+                ? "Processing reports"
+                : pathname === "/knowledge-search"
+                  ? "Knowledge search"
+                  : pathname === "/api-workspace"
+                    ? "API workspace"
+                    : "Overview"}
+            </strong>
           </div>
+          <Link className="api-workspace-link" href="/api-workspace">
+            API workspace
+          </Link>
           <span className="demo-badge">
-            <span /> Demo workspace
+            <span /> Workspace
           </span>
         </header>
         <main className="dashboard-main">{children}</main>

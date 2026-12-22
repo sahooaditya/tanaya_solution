@@ -1,5 +1,7 @@
 # WorkSphere
 
+For the full local Docker setup, see [Assessment 09 – Docker and environments](docs/phase-09.md).
+
 WorkSphere is a project management and workflow automation platform. This repository contains a Next.js dashboard, an Express API and a PostgreSQL data model.
 
 ## Frontend

@@ -103,7 +103,7 @@ export function WorkspaceOverview({
         <div>
           <div className="eyebrow">WORKSPACE OVERVIEW</div>
           <h1>{roles[role].heading}</h1>
-          <p>Track delivery, manage projects and keep your team aligned.</p>
+          <p>{roles[role].description}</p>
         </div>
         {roleViews[role].canAddDraft && (
           <button className="primary-button" onClick={() => setCreating(true)}>
@@ -111,6 +111,14 @@ export function WorkspaceOverview({
           </button>
         )}
       </div>
+      <section className="panel role-focus" aria-label={roleViews[role].focusTitle}>
+        <div className="panel-heading">
+          <div><div className="eyebrow">{roles[role].title.toUpperCase()}</div><h2>{roleViews[role].focusTitle}</h2></div>
+        </div>
+        <div className="role-focus-items">
+          {roleViews[role].focusItems.map((item) => <div key={item}><CircleDot size={16} />{item}</div>)}
+        </div>
+      </section>
       <section className="stat-grid" aria-label="Workspace metrics">
         {stats.map(({ label, value, icon: Icon, color, note }) => (
           <div className="stat-card" key={label}>
@@ -163,7 +171,7 @@ export function WorkspaceOverview({
       <section id="projects" className="panel projects-panel" aria-labelledby="projects-title">
         <div className="panel-heading table-heading">
           <div>
-            <h2 id="projects-title">Projects</h2>
+            <h2 id="projects-title">{roles[role].section}</h2>
             <p>Monitor your workspace portfolio</p>
           </div>
           <label className="search-box">

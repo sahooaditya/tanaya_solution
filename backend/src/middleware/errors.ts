@@ -20,6 +20,8 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     res.status(400).json({ error: { message: "Invalid JSON." } });
   } else if (error?.type === "entity.too.large") {
     res.status(413).json({ error: { message: "Request too large." } });
+  } else if (error?.code === "23503" || error?.code === "23505") {
+    res.status(409).json({ error: { message: "The record conflicts with an existing or referenced record." } });
   } else {
     res.status(500).json({ error: { message: "An unexpected error occurred." } });
   }

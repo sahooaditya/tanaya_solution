@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "db:migrate": "node database/migrate.mjs",
     "db:seed": "node database/seed.mjs",
-    "test:db": "node --test tests/database/*.test.mjs"
+    "test:db": "node --test tests/database/*.test.mjs",
+    "test:persistence": "tsx --test tests/database/api-persistence.test.mts tests/database/job-persistence.test.mts"
   },
   "dependencies": {
     "express": "^4.21.2",

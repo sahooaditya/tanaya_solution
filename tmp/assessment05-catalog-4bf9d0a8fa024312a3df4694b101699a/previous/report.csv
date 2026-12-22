@@ -1,0 +1,2 @@
+project_id,project_name,organization_id,organization_name,total_tasks,completed,open_tasks,overdue,completion_rate,activity_events
+390a6210-84c8-4818-9cba-4e04e6c8c6b0,Website,7eea5e0c-682c-4b2e-8405-d5009db53bf2,ABC Technology,1,1,0,0,1.0,1

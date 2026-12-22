@@ -1,3 +1,4 @@
+import "../load-env.cjs";
 import pg from "pg";
 import { readFile } from "node:fs/promises";
 
@@ -13,3 +14,4 @@ try {
 } finally {
   await client.end();
 }
+

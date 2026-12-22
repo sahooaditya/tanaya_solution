@@ -1,45 +1,39 @@
 import { HttpError } from "../middleware/errors";
-import { MemoryRepository } from "../repositories/memory-repository";
+import type { ResourceRepository, Result } from "../repositories/postgres-repository";
 
 export class ResourceService<T extends object> {
   constructor(
-    private repository: MemoryRepository<T>,
+    private repository: ResourceRepository<T>,
     private hooks: {
-      validate?: (data: T) => void;
-      beforeRemove?: (id: string) => void;
-      changed?: (id: string, action: "created" | "updated" | "deleted") => void;
+      validate?: (data: T) => Result<void>;
+      beforeRemove?: (id: string) => Result<void>;
+      changed?: (id: string, action: "created" | "updated" | "deleted") => Result<void>;
     } = {},
   ) {}
-
-  list() {
-    return this.repository.list();
-  }
-
-  get(id: string) {
-    const record = this.repository.find(id);
+  async list() { return this.repository.list(); }
+  async get(id: string) {
+    const record = await this.repository.find(id);
     if (!record) throw new HttpError(404, "Record not found.");
     return record;
   }
-
-  create(data: T) {
-    this.hooks.validate?.(data);
-    const record = this.repository.create(data);
-    this.hooks.changed?.(record.id, "created");
+  async create(data: T) {
+    await this.hooks.validate?.(data);
+    const record = await this.repository.create(data);
+    await this.hooks.changed?.(record.id, "created");
     return record;
   }
-
-  update(id: string, data: T) {
-    this.get(id);
-    this.hooks.validate?.(data);
-    const record = this.repository.update(id, data)!;
-    this.hooks.changed?.(id, "updated");
+  async update(id: string, data: T) {
+    await this.get(id);
+    await this.hooks.validate?.(data);
+    const record = await this.repository.update(id, data);
+    if (!record) throw new HttpError(404, "Record not found.");
+    await this.hooks.changed?.(id, "updated");
     return record;
   }
-
-  remove(id: string) {
-    this.get(id);
-    this.hooks.beforeRemove?.(id);
-    this.repository.remove(id);
-    this.hooks.changed?.(id, "deleted");
+  async remove(id: string) {
+    await this.get(id);
+    await this.hooks.beforeRemove?.(id);
+    await this.repository.remove(id);
+    await this.hooks.changed?.(id, "deleted");
   }
 }

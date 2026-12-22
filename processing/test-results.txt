@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\sahoo\Desktop\tanaya_solutions\tmp\processing-venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\sahoo\Desktop\tanaya_solutions\processing
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+processing\tests\test_processing.py::ProcessingTests::test_api_snapshot_pagination_and_failure PASSED [  8%]
+processing\tests\test_processing.py::ProcessingTests::test_invalid_and_conflicting_duplicate PASSED [ 16%]
+processing\tests\test_processing.py::ProcessingTests::test_knowledge_resume_and_features PASSED [ 25%]
+processing\tests\test_processing.py::ProcessingTests::test_malformed_and_empty_documents PASSED [ 33%]
+processing\tests\test_processing.py::ProcessingTests::test_missing_file_and_invalid_settings PASSED [ 41%]
+processing\tests\test_processing.py::ProcessingTests::test_report_latest_state_duplicates_and_overdue PASSED [ 50%]
+processing\tests\test_processing.py::ProcessingTests::test_stale_document_does_not_replace_newer_version PASSED [ 58%]
+processing\tests\test_processing.py::ProcessingTests::test_throttling_partial_failure_and_recovery PASSED [ 66%]
+processing\tests\test_processing.py::ProcessingTests::test_time_boundary_and_future_events PASSED [ 75%]
+processing\tests\test_workspace_knowledge.py::WorkspaceKnowledgeTests::test_index_search_resume_and_removed_records PASSED [ 83%]
+processing\tests\test_workspace_knowledge.py::WorkspaceKnowledgeTests::test_missing_project_fails_before_index_update PASSED [ 91%]
+processing\tests\test_workspace_knowledge.py::WorkspaceKnowledgeTests::test_rejects_unrelated_checkpoint PASSED [100%]
+
+============================= 12 passed in 0.48s ==============================
+10000 rows verified in 0.379s

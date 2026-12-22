@@ -2,6 +2,20 @@ import request from "supertest";
 import { createApp } from "./app";
 
 describe("WorkSphere API", () => {
+  it("generates a background project summary", async () => {
+    const app = createApp();
+    const org = await request(app).post("/api/v1/organizations").send({ name: "Studio" }).expect(201);
+    const project = await request(app).post("/api/v1/projects")
+      .send({ organizationId: org.body.data.id, name: "Website" }).expect(201);
+    await request(app).post("/api/v1/tasks")
+      .send({ projectId: project.body.data.id, title: "Review", status: "done" }).expect(201);
+    const job = await request(app).post("/api/v1/jobs/project-summary").expect(202);
+    const result = await request(app).get(`/api/v1/jobs/${job.body.data.id}`).expect(200);
+    expect(result.body.data).toMatchObject({ status: "completed", result: {
+      totalTasks: 1, projects: [{ name: "Website", total: 1, completed: 1 }],
+    } });
+    await request(app).get("/api/v1/jobs/missing").expect(404);
+  });
   it("reports health", async () => {
     await request(createApp()).get("/health").expect(200, { status: "ok" });
   });

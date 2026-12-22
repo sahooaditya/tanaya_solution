@@ -10,6 +10,11 @@ out/
 *.tsbuildinfo
 
 # Test and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
 coverage/
 .cache/
 .turbo/
@@ -23,6 +28,9 @@ coverage/
 
 # Local database files and exports
 pgdata/
+processing/reports/
+*.sqlite
+*.sqlite-*
 *.dump
 *.backup
 
@@ -36,3 +44,5 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+/tmp/processing-venv/
