@@ -1,7 +1,7 @@
 import "../load-env.cjs";
 import pg from "pg";
 import { readdir, readFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
+import { migrationChecksum, matchesMigrationChecksum } from "./migration-checksum.mjs";
 
 const directory = new URL("./migrations/", import.meta.url);
 
@@ -25,10 +25,10 @@ try {
   const files = (await readdir(directory)).filter((file) => file.endsWith(".sql")).sort();
   for (const filename of files) {
     const sql = await readFile(new URL(filename, directory), "utf8");
-    const checksum = createHash("sha256").update(sql).digest("hex");
+    const checksum = migrationChecksum(sql);
     const existing = await client.query("SELECT checksum FROM schema_migrations WHERE filename = $1", [filename]);
     if (existing.rowCount) {
-      if (existing.rows[0].checksum !== checksum) {
+      if (!matchesMigrationChecksum(sql, existing.rows[0].checksum)) {
         throw new Error(`Applied migration changed: ${filename}`);
       }
       continue;
