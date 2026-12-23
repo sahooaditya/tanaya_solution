@@ -50,6 +50,7 @@ See [Assessment 03](docs/phase-03.md) for the data model and setup details.
 
 ## Assessment status
 
+- [Assessment 12](docs/phase-12.md) covers the testing strategy, coverage and browser tests.
 - [Assessment 11](docs/phase-11.md) covers the GitHub Actions pipeline and deployment checks.
 - [Assessment 10](docs/phase-10.md) covers Git collaboration, contribution templates and a local merge exercise.
 - [Assessment 01](docs/phase-01.md) covers the responsive dashboard and its tests.
