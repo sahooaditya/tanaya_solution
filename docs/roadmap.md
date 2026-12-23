@@ -20,4 +20,4 @@ Work through the handbook one assessment at a time. Keep setup notes and evidenc
 | 14 | Production deployment |
 | 15 | Architecture and incident response |
 
-The handbook includes AI and agentic extensions within relevant assessments. Track those alongside their parent assessments. Frontend and backend scaffolds exist. The remaining assessments and integrations are outstanding.
+The handbook includes AI and agentic extensions within relevant assessments. Track those alongside their parent assessments. See each phase document for implementation and evidence status.

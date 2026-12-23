@@ -1,0 +1,13 @@
+Command: node scripts/git-collaboration-demo.mjs
+
+Merge conflict reproduced in project-notes.txt
+Conflict resolved and merge commit verified
+*   cd9c34a Resolve project status merge
+|\
+| * 6468339 Update scheduled project status
+* | 59db82d Update feature project status
+|/
+* f8c7b04 Add project notes
+
+Exit code: 0
+Commit IDs vary between runs. The exercise used a separate temporary repository.

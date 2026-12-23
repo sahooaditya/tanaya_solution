@@ -50,6 +50,7 @@ See [Assessment 03](docs/phase-03.md) for the data model and setup details.
 
 ## Assessment status
 
+- [Assessment 10](docs/phase-10.md) covers Git collaboration, contribution templates and a local merge exercise.
 - [Assessment 01](docs/phase-01.md) covers the responsive dashboard and its tests.
 - [Assessment 02](backend/README.md) covers the local Express API and its tests.
 - [Assessment 03](docs/phase-03.md) covers SQL migrations, seed data and database tests.
